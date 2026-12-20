@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <header><div><p class="eyebrow">HR WORKSPACE</p><h1>Employee Management</h1></div><button id="themeToggle" type="button">Dark mode</button></header>
+  <section class="stats" aria-label="Summary">
+    <article><span>Total employees</span><strong id="totalEmployees">0</strong></article>
+    <article><span>Departments</span><strong id="totalDepartments">0</strong></article>
+    <article><span>Average salary</span><strong id="averageSalary">0</strong></article>
+  </section>
+  <section class="panel"><h2>Department overview</h2><div id="departmentChart"></div></section>
+  <section class="panel">
+    <h2 id="formTitle">Add employee</h2>
+    <form id="employeeForm">
+      <label>Name<input name="name" maxlength="100" required placeholder="Employee name"></label>
+      <label>Department<input name="department" maxlength="100" required placeholder="Department"></label>
+      <label>Role<input name="role" maxlength="100" required placeholder="Role"></label>
+      <label>Salary<input name="salary" type="number" min="0.01" max="9999999999.99" step="0.01" required></label>
+      <label>Join date<input name="join_date" type="date" required></label>
+      <button type="submit">Add employee</button>
+      <button type="button" id="cancelEdit" hidden>Cancel edit</button>
+    </form>
+    <p id="formMessage" role="status"></p>
+  </section>
+  <section class="panel">
+    <h2>Employee list</h2>
+    <div class="filters">
+      <input id="searchInput" placeholder="Search employees" aria-label="Search employees">
+      <select id="sortSelect" aria-label="Sort employees">
+        <option value="id">Sort by ID</option><option value="name">Sort by name</option>
+        <option value="department">Sort by department</option><option value="role">Sort by role</option>
+        <option value="salary">Sort by salary</option><option value="join_date">Sort by date</option>
+      </select>
+      <select id="departmentFilter" aria-label="Filter department"><option value="">All departments</option></select>
+      <button id="exportCSV" type="button">Export CSV</button>
+    </div>
+    <p id="recordCount" role="status"></p>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Role</th><th>Salary</th><th>Join date</th><th>Actions</th></tr></thead><tbody id="employeeTable"></tbody></table></div>
+    <div class="pagination"><button id="prevPage" type="button">Previous</button><span id="pageInfo"></span><button id="nextPage" type="button">Next</button></div>
+  </section>
+</main>
+<dialog id="deleteModal"><h2>Delete employee?</h2><p id="deleteDescription"></p><form method="dialog"><button value="cancel">Cancel</button><button value="delete" class="danger">Delete</button></form></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "info": {
+    "name": "Employee Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "employeeId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Get Employees",
+      "request": { "method": "GET", "url": "{{baseUrl}}/employees" }
+    },
+    {
+      "name": "Add Employee",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\":\"Aman Sharma\",\"department\":\"IT\",\"role\":\"Developer\",\"salary\":45000,\"join_date\":\"2026-12-18\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/employees"
+      }
+    },
+    {
+      "name": "Update Employee",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\":\"Aman Sharma\",\"department\":\"IT\",\"role\":\"Senior Developer\",\"salary\":55000,\"join_date\":\"2026-12-18\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/employees/{{employeeId}}"
+      }
+    },
+    {
+      "name": "Delete Employee",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/employees/{{employeeId}}" }
+    }
+  ]
+}
