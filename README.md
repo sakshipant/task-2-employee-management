@@ -1,6 +1,8 @@
 # Employee Management System
 
 Standalone Task 2 project using HTML, CSS, JavaScript, Express and MySQL.
+## Live Demo Link
+ https://sakshipant.github.io/task-2-employee-management/
 
 ## Features
 
